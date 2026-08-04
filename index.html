@@ -799,6 +799,8 @@ function render(){
 /* ---------- INIT ---------- */
 async function init(){
   renderHeader();
+  const qView = new URLSearchParams(location.search).get('view');
+  if(qView && ['day','week','month','year','reminders'].includes(qView)){ view = qView; setActiveTab(); }
   $('#syncStatus').onclick = ()=>{ localStorage.removeItem('gh_token'); localStorage.removeItem('gh_repo'); location.reload(); };
   if(needsSetup()){
     const cached = localStorage.getItem('planner_cache');
